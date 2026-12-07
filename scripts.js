@@ -205,7 +205,8 @@ const sections = document
 function setActiveLink(id) {
   navLinks.forEach((link) => {
     const href = link.getAttribute("href");
-    link.classList.toggle("is-active", href === `/${id}`);
+    const activeRoute = id ? `/${id}` : "/";
+    link.classList.toggle("is-active", href === activeRoute);
   });
 }
 
@@ -215,6 +216,14 @@ navLinks.forEach((link) => {
 
   link.addEventListener("click", (event) => {
     event.preventDefault();
+
+    if (route === "/") {
+      history.pushState({}, "", "/");
+      setActiveLink("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     const section = document.getElementById(route.slice(1));
     if (!section) return;
 
@@ -225,12 +234,16 @@ navLinks.forEach((link) => {
 
 window.addEventListener("popstate", () => {
   if (window.location.pathname === "/") {
+    setActiveLink("");
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
 
   const section = document.getElementById(window.location.pathname.slice(1));
-  section?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (section) {
+    setActiveLink(section.id);
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 });
 
 function updateActiveNav() {
@@ -256,15 +269,21 @@ updateActiveNav();
 
 /* Restore a clean section route after a GitHub Pages refresh fallback. */
 const routeParam = new URLSearchParams(window.location.search).get("route");
-const initialRoute = routeParam || (window.location.pathname !== "/" ? window.location.pathname : "");
+const initialRoute = routeParam || window.location.pathname;
+const initialSection = initialRoute.startsWith("/")
+  ? document.getElementById(initialRoute.slice(1))
+  : null;
 
 if (routeParam) {
-  history.replaceState({}, "", routeParam);
+  history.replaceState({}, "", initialSection ? routeParam : "/");
 }
 
-if (initialRoute.startsWith("/")) {
-  const initialSection = document.getElementById(initialRoute.slice(1));
-  initialSection?.scrollIntoView({ block: "start" });
+if (initialSection) {
+  setActiveLink(initialSection.id);
+  initialSection.scrollIntoView({ block: "start" });
+} else if (initialRoute !== "/") {
+  history.replaceState({}, "", "/");
+  setActiveLink("");
 }
 
 /* =========================================
