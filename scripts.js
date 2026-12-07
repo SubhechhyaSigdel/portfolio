@@ -1,3 +1,12 @@
+/* ==========================================================
+   SUBHECHHYA SIGDEL — PORTFOLIO INTERACTIONS
+   ========================================================== */
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
 /* =========================================
    THEME TOGGLE
 ========================================= */
@@ -11,10 +20,6 @@ if (savedTheme) {
 } else {
   document.body.setAttribute("data-theme", "light");
 }
-
-/* =========================================
-   UPDATE THEME ICON
-========================================= */
 
 function updateThemeIcon() {
   if (!themeToggle) return;
@@ -60,21 +65,14 @@ function updateThemeIcon() {
     `;
 }
 
-/* Set correct icon when page loads */
 updateThemeIcon();
-
-/* =========================================
-   TOGGLE LIGHT / DARK
-========================================= */
 
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const currentTheme = document.body.getAttribute("data-theme");
-
     const newTheme = currentTheme === "dark" ? "light" : "dark";
 
     document.body.setAttribute("data-theme", newTheme);
-
     localStorage.setItem("theme", newTheme);
 
     updateThemeIcon();
@@ -82,16 +80,44 @@ if (themeToggle) {
 }
 
 /* =========================================
-   SOCIAL LINKS
+   PAGE LOAD CURTAIN
 ========================================= */
 
-const socialLinks = document.querySelectorAll(".social-sidebar a");
+const loader = document.querySelector(".loader");
 
-socialLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    link.blur();
+function dismissLoader() {
+  if (!loader) return;
+  loader.classList.add("is-done");
+  setTimeout(() => loader.remove(), 800);
+}
+
+if (prefersReducedMotion) {
+  loader?.remove();
+} else {
+  window.addEventListener("load", () => {
+    setTimeout(dismissLoader, 650);
   });
-});
+  // safety net in case load never fires
+  setTimeout(dismissLoader, 3500);
+}
+
+/* =========================================
+   SCROLL PROGRESS BAR
+========================================= */
+
+const progressBar = document.querySelector(".progress-bar");
+
+function updateProgress() {
+  if (!progressBar) return;
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+updateProgress();
 
 /* =========================================
    DYNAMIC COPYRIGHT YEAR
@@ -99,72 +125,352 @@ socialLinks.forEach((link) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   const yearElement = document.getElementById("year");
-
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 });
 
 /* =========================================
-   ALIGN FOOTER LINE WITH GRID
+   MOBILE NAV
 ========================================= */
 
-function alignFooterToGrid() {
-  const footer = document.querySelector("footer");
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileNav = document.querySelector(".mobile-nav");
 
-  if (!footer) return;
-
-  const gridSize = 42;
-
-  const footerTop = footer.getBoundingClientRect().top;
-
-  const nearestGridLine = Math.round(footerTop / gridSize) * gridSize;
-
-  const offset = nearestGridLine - footerTop;
-
-  footer.style.setProperty("--footer-grid-offset", `${offset}px`);
+function setMenu(open) {
+  if (!menuToggle || !mobileNav) return;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  mobileNav.hidden = !open;
 }
 
-window.addEventListener("load", alignFooterToGrid);
-window.addEventListener("resize", alignFooterToGrid);
+if (menuToggle && mobileNav) {
+  menuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setMenu(mobileNav.hidden);
+  });
+
+  mobileNav.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (event.target.closest("a")) setMenu(false);
+  });
+
+  document.addEventListener("click", () => setMenu(false));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 800) setMenu(false);
+  });
+}
+
 /* =========================================
-   FEATURED WORK
+   SCROLL REVEALS
 ========================================= */
 
-const workToggle = document.querySelector(".work-toggle");
-const featuredWork = document.querySelector(".featured-work");
+const revealElements = document.querySelectorAll(".reveal");
 
-function setFeaturedWork(open) {
-  if (!workToggle || !featuredWork) return;
-
-  workToggle.classList.toggle("is-open", open);
-  featuredWork.classList.toggle("is-open", open);
-
-  workToggle.setAttribute("aria-expanded", String(open));
-  featuredWork.setAttribute("aria-hidden", String(!open));
-  workToggle.setAttribute(
-    "aria-label",
-    open ? "Close featured work" : "Open featured work",
+if (prefersReducedMotion) {
+  revealElements.forEach((el) => el.classList.add("is-visible"));
+} else if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
   );
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+  revealElements.forEach((el) => el.classList.add("is-visible"));
 }
 
-if (workToggle && featuredWork) {
-  workToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    setFeaturedWork(!featuredWork.classList.contains("is-open"));
+/* =========================================
+   ACTIVE NAV LINK
+========================================= */
+
+const navLinks = document.querySelectorAll(".nav a, .mobile-nav a");
+const sections = document
+  .querySelectorAll("section[id]")
+  ? Array.from(document.querySelectorAll("section[id]"))
+  : [];
+
+function setActiveLink(id) {
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    link.classList.toggle("is-active", href === `/${id}`);
+  });
+}
+
+navLinks.forEach((link) => {
+  const route = link.getAttribute("href");
+  if (!route?.startsWith("/")) return;
+
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const section = document.getElementById(route.slice(1));
+    if (!section) return;
+
+    history.pushState({}, "", route);
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+window.addEventListener("popstate", () => {
+  if (window.location.pathname === "/") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const section = document.getElementById(window.location.pathname.slice(1));
+  section?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+function updateActiveNav() {
+  /* Keep every topic inactive while the hero/top of the page is visible. */
+  if (window.scrollY < window.innerHeight * 0.55) {
+    setActiveLink("");
+    return;
+  }
+
+  const focusLine = window.innerHeight * 0.42;
+  const activeSection = sections.find((section) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= focusLine && rect.bottom > focusLine;
   });
 
-  featuredWork.addEventListener("click", (event) => {
-    event.stopPropagation();
+  setActiveLink(activeSection?.id || "");
+}
+
+setActiveLink("");
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", updateActiveNav);
+updateActiveNav();
+
+/* Restore a clean section route after a GitHub Pages refresh fallback. */
+const routeParam = new URLSearchParams(window.location.search).get("route");
+const initialRoute = routeParam || (window.location.pathname !== "/" ? window.location.pathname : "");
+
+if (routeParam) {
+  history.replaceState({}, "", routeParam);
+}
+
+if (initialRoute.startsWith("/")) {
+  const initialSection = document.getElementById(initialRoute.slice(1));
+  initialSection?.scrollIntoView({ block: "start" });
+}
+
+/* =========================================
+   TYPEWRITER HEADLINE
+========================================= */
+
+const typewriterEl = document.querySelector("[data-typewriter]");
+
+if (typewriterEl && !prefersReducedMotion) {
+  const fullText = typewriterEl.getAttribute("data-typewriter") || "";
+  let index = 0;
+  let typing = true;
+
+  typewriterEl.textContent = "";
+
+  function tick() {
+    if (typing) {
+      index += 1;
+      typewriterEl.textContent = fullText.slice(0, index);
+      if (index >= fullText.length) {
+        typing = false;
+        setTimeout(tick, 3200);
+        return;
+      }
+      setTimeout(tick, 45 + Math.random() * 55);
+    } else {
+      index -= 1;
+      typewriterEl.textContent = fullText.slice(0, index);
+      if (index <= 0) {
+        typing = true;
+        setTimeout(tick, 500);
+        return;
+      }
+      setTimeout(tick, 22);
+    }
+  }
+
+  // start after the loader curtain lifts
+  setTimeout(tick, prefersReducedMotion ? 0 : 1400);
+}
+
+/* =========================================
+   CARD TILT (desktop only)
+========================================= */
+
+const tiltCards = document.querySelectorAll(".tilt");
+
+if (!prefersReducedMotion && !isCoarsePointer) {
+  tiltCards.forEach((card) => {
+    let frame = null;
+    let delayCleared = false;
+
+    card.addEventListener("mousemove", (event) => {
+      if (!delayCleared) {
+        // drop the reveal stagger delay so tilt feels instant
+        card.style.transitionDelay = "0ms";
+        delayCleared = true;
+      }
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 3.5).toFixed(
+          2,
+        )}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-6px)`;
+        card.style.boxShadow = "none";
+      });
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (frame) cancelAnimationFrame(frame);
+      card.style.transform = "";
+      card.style.boxShadow = "";
+    });
+  });
+}
+
+/* =========================================
+   MAGNETIC BUTTONS (desktop only)
+========================================= */
+
+const magneticEls = document.querySelectorAll(".magnetic");
+
+if (!prefersReducedMotion && !isCoarsePointer) {
+  magneticEls.forEach((el) => {
+    el.addEventListener("mousemove", (event) => {
+      const rect = el.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate(${x * 0.14}px, ${y * 0.18}px)`;
+    });
+
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
+/* =========================================
+   HERO POINTER PARALLAX (desktop only)
+========================================= */
+
+const heroStickers = document.querySelectorAll(".portrait-frame, .hero > .doodle");
+
+if (!prefersReducedMotion && !isCoarsePointer && heroStickers.length) {
+  const hero = document.querySelector(".hero");
+
+  hero?.addEventListener("mousemove", (event) => {
+    const rect = hero.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    heroStickers.forEach((el, i) => {
+      const depth = (i % 3) + 1;
+      el.style.translate = `${x * depth * 8}px ${y * depth * 8}px`;
+    });
   });
 
-  document.addEventListener("click", () => {
-    setFeaturedWork(false);
+  hero?.addEventListener("mouseleave", () => {
+    heroStickers.forEach((el) => {
+      el.style.translate = "";
+    });
+  });
+}
+
+/* =========================================
+   LIGHTBOX (internship images)
+========================================= */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxTriggers = document.querySelectorAll(
+  '.project-grid-three .project-media[role="button"]'
+);
+
+let lastFocused = null;
+
+function openLightbox(trigger) {
+  if (!lightbox || !lightboxImg) return;
+
+  const img = trigger.querySelector("img");
+  if (!img) return;
+
+  lastFocused = trigger;
+
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt;
+  if (lightboxCaption) {
+    const title = trigger
+      .closest(".project-bento")
+      ?.querySelector("h4")?.textContent;
+    lightboxCaption.textContent = title ? `${title} — ${img.alt}` : img.alt;
+  }
+
+  lightbox.hidden = false;
+  document.body.classList.add("lightbox-open");
+  lightbox.querySelector(".lightbox-close")?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  document.body.classList.remove("lightbox-open");
+  if (lightboxImg) lightboxImg.src = "";
+  lastFocused?.focus();
+  lastFocused = null;
+}
+
+lightboxTriggers.forEach((trigger) => {
+  trigger.addEventListener("click", () => openLightbox(trigger));
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(trigger);
+    }
+  });
+});
+
+if (lightbox) {
+  lightbox.addEventListener("click", (event) => {
+    if (event.target.closest("[data-lightbox-close]")) closeLightbox();
   });
 
   document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+
     if (event.key === "Escape") {
-      setFeaturedWork(false);
+      closeLightbox();
+      return;
+    }
+
+    /* keep Tab focus inside the dialog */
+    if (event.key === "Tab") {
+      const focusable = lightbox.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 }

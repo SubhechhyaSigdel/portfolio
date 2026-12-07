@@ -35,11 +35,8 @@
       name="twitter:description"
       content="Subhechhya Sigdel - Full Stack Developer focused on clean, minimal web experiences." />
 
-    <title>Subhechhya Sigdel</title>
+    <title>Subhechhya Sigdel — Full Stack Developer</title>
     <link rel="icon" type="image/png" href="images/favicon.png" />
-    <!-- <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      rel="stylesheet" /> -->
     <link rel="stylesheet" href="styles.css" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
 
@@ -73,224 +70,779 @@
     </script>
   </head>
   <body data-theme="light">
-    <!-- TOP BAR -->
-    <header class="topbar">
-      <!-- <a href="/" class="site-name"> Subhechhya Sigdel </a> -->
-      <div class="logo"><span><</span> S <span>></span></div>
+    <!-- PAGE LOAD CURTAIN -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader-logo"><span>&lt;</span> S <span>&gt;</span></div>
+    </div>
 
-      <button class="theme-toggle" aria-label="Toggle theme"></button>
+    <!-- SCROLL PROGRESS -->
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- TOP BAR -->
+    <header class="topbar" id="top">
+      <a class="logo" href="/" aria-label="Subhechhya Sigdel — home">
+        <span>&lt;</span> S <span>&gt;</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/skills">Skills</a>
+        <a href="/experience">Experience</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a
+          class="icon-btn resume-btn"
+          href="Subhechhya_Resume_Main.pdf"
+          aria-label="Download resume"
+          target="_blank"
+          rel="noopener noreferrer">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6" />
+            <path d="M8 13h8" />
+            <path d="M8 17h5" />
+          </svg>
+        </a>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle theme"></button>
+
+        <button
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </header>
 
-    <!-- BACKGROUND -->
-    <div class="background-decoration" aria-hidden="true">
-      <div class="grid-background"></div>
-    </div>
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="/work">Work</a>
+      <a href="/about">About</a>
+      <a href="/skills">Skills</a>
+      <a href="/experience">Experience</a>
+      <a href="/contact">Contact</a>
+    </nav>
 
-    <!-- SOCIAL SIDEBAR -->
-    <div class="social-sidebar">
-      <!-- GitHub -->
-      <a
-        href="https://github.com/SubhechhyaSigdel"
-        aria-label="GitHub"
-        target="_blank"
-        rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56
-          0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.28-1.7-1.28-1.7
-          -1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26
-          3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7
-          0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06
-          0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18
-          .63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1
-          0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.07.78 2.16
-          0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.56C20.71 21.39 24 17.08 24 12
-          24 5.65 18.35.5 12 .5Z" />
-        </svg>
-      </a>
+    <main id="main">
+      <!-- ===================== HERO BENTO ===================== -->
+      <section class="hero" aria-label="Introduction">
+        <!-- floating doodles -->
 
-      <!-- LinkedIn -->
-      <a
-        href="https://www.linkedin.com/in/subhechhya-sigdel-4281b0314/"
-        aria-label="LinkedIn"
-        target="_blank"
-        rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04
-          -1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V8.99h3.41v1.56h.05
-          c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.34
-          7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56
-          20.45h3.56V8.99H3.56v11.46Z" />
-        </svg>
-      </a>
+        <div class="bento-grid hero-grid">
+          <!-- INTRO CARD -->
+          <article class="bento card-intro reveal" style="--i: 0">
+            <span class="sticker sticker-eyebrow">FULL STACK DEVELOPER</span>
 
-      <!-- Email -->
-      <a href="mailto:subhechhyasigdel6@gmail.com" aria-label="Email">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
+            <h1>Hi, I'm <span class="accent">Subhechhya.</span></h1>
 
-          <path d="M3 7l9 6 9-6" />
-        </svg>
-      </a>
+            <p class="hero-title">
+              <span
+                class="typewriter"
+                data-typewriter="I turn ideas into useful products.">I turn ideas into useful products.</span
+              ><span class="cursor-blink" aria-hidden="true"></span>
+            </p>
 
-      <!-- Resume -->
-      <a
-        href="Subhechhya_Resume_Main.pdf"
-        aria-label="Resume"
-        target="_blank"
-        rel="noopener noreferrer">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true">
-          <path
-            d="M14 2H6a2 2 0 0 0-2 2v16
-          a2 2 0 0 0 2 2h12
-          a2 2 0 0 0 2-2V8z" />
+            <p class="intro-copy">
+              BSc. CSIT student and full stack developer who enjoys turning ideas
+              into clean, responsive web applications. I focus on simple
+              solutions, thoughtful design, and code that works.
+            </p>
 
-          <path d="M14 2v6h6" />
-
-          <path d="M8 13h8" />
-
-          <path d="M8 17h5" />
-        </svg>
-      </a>
-
-      <!-- Featured Work -->
-      <button
-        class="work-toggle"
-        type="button"
-        aria-label="Open featured work"
-        aria-expanded="false"
-        aria-controls="featured-work">
-        <span class="work-plus" aria-hidden="true">+</span>
-      </button>
-
-      <!-- Featured Work Card -->
-      <aside class="featured-work" id="featured-work" aria-hidden="true">
-        <div class="featured-work-header">
-          <div>
-            <!-- <span class="featured-work-eyebrow">SELECTED</span> -->
-            <h2>Featured Work</h2>
-          </div>
-          <span class="featured-work-count">02</span>
-        </div>
-
-        <div class="project-list">
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/movie.png"
-                alt="Movie App screenshot"
-                class="project-image" />
+            <div class="hero-cta">
+              <a class="btn btn-yellow magnetic" href="#work">
+                See my work
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 5v14m0 0 6-6m-6 6-6-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a
+                class="btn btn-ghost magnetic"
+                href="Subhechhya_Resume_Main.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Resume ↗</a
+              >
             </div>
 
-            <div class="project-info">
-              <div>
-                <h3>Movie App</h3>
-                <p>React · Vite · TMDB API</p>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://movies.subhechhyasigdel.com.np/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live ↗</a
-                >
-                <a
-                  href="https://github.com/SubhechhyaSigdel/react-movie-app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code ↗</a
-                >
-              </div>
-            </div>
+            <svg class="doodle doodle-chip" viewBox="0 0 56 56" aria-hidden="true">
+              <path
+                d="M17 17h22v22H17zM23 23h10v10H23zM17 11v6m11-6v6m11-6v6M17 39v6m11-6v6m11-6v6M11 17h6m-6 11h6m-6 11h6m22-22h6m-6 11h6m-6 11h6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
           </article>
 
-          <article class="project-card">
-            <div class="project-media">
+          <!-- PORTRAIT / DEVELOPER IDENTITY -->
+          <div class="bento card-pink portrait-card reveal" style="--i: 1">
+            <div class="portrait-frame">
               <img
-                src="images/landing-page.png"
-                alt="StudentHub screenshot"
-                class="project-image" />
+                class="profile-image"
+                src="images/subey.png"
+                alt="Subhechhya Sigdel"
+                width="1024"
+                height="1536" />
             </div>
 
-            <div class="project-info">
-              <div>
-                <h3>StudentHub</h3>
-                <p>React · TypeScript · Dashboard</p>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://studenthub.subhechhyasigdel.com.np/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live ↗</a
-                >
-                <a
-                  href="https://github.com/SubhechhyaSigdel/student-dashboard"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code ↗</a
-                >
-              </div>
+            <span class="sticker sticker-monogram sticker-float-a">SS</span>
+            <span class="sticker sticker-brace sticker-float-b">{ }</span>
+            <span class="sticker sticker-hello sticker-float-c">hello, world!</span>
+
+            <svg class="doodle doodle-arrow" viewBox="0 0 90 70" aria-hidden="true">
+              <path
+                d="M8 8c30 4 54 18 66 46"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-dasharray="1 9" />
+              <path
+                d="M62 52l13 6 3-14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- RECENTLY BUILT -->
+          <div class="bento card-blue building-card reveal" style="--i: 2">
+            <div class="card-label">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Recently built
             </div>
-          </article>
+            <h2>WebGuard</h2>
+            <p>
+              A website vulnerability scanner that automates security testing
+              for common web vulnerabilities and delivers detailed,
+              easy-to-read reports.
+            </p>
+            <div class="tag-row">
+              <span class="pill">Python</span>
+              <span class="pill">FastAPI</span>
+              <span class="pill">React</span>
+            </div>
+          </div>
+
+          <!-- SPECIALTIES -->
+          <div class="bento card-green specialties-card reveal" style="--i: 3">
+            <div class="card-label">Specialties</div>
+            <ul class="specialty-list">
+              <li>Full-stack web apps</li>
+              <li>Responsive UIs</li>
+              <li>REST APIs &amp; backends</li>
+              <li>Simple, thoughtful design</li>
+            </ul>
+          </div>
+
+          <!-- CREATIVE HIGHLIGHTS -->
+          <div class="bento card-purple highlights-card reveal" style="--i: 4">
+            <div class="card-label">Highlights</div>
+            <ul class="highlight-list">
+              <li><span aria-hidden="true">🎓</span> CS50x · Harvard University</li>
+              <li><span aria-hidden="true">⚡</span> BSc. CSIT · CGPA 3.50</li>
+              <li><span aria-hidden="true">📍</span> Nawalpur, Nepal</li>
+            </ul>
+          </div>
         </div>
-      </aside>
-    </div>
+        </section>
 
-    <!-- MAIN -->
-    <main class="main">
-      <section class="intro">
-        <!-- PROFILE -->
-        <div class="portrait-frame">
-          <div class="panel">
-            <img
-              class="profile-image"
-              src="images/subey.png"
-              alt="Subhechhya Sigdel" />
+        <!-- ===================== LOGO MARQUEE ===================== -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item"><img src="logos/react.png" alt="" />React</span>
+              <span class="marquee-item"><img src="logos/javascript.png" alt="" />JavaScript</span>
+              <span class="marquee-item"><img src="logos/html.png" alt="" />HTML</span>
+              <span class="marquee-item"><img src="logos/css.png" alt="" />CSS</span>
+              <span class="marquee-item"><img src="logos/tailwindcss.png" alt="" />Tailwind</span>
+              <span class="marquee-item">TypeScript</span>
+              <span class="marquee-item">Python</span>
+              <span class="marquee-item">NextJS</span>
+              <span class="marquee-item">Node.js</span>
+              <span class="marquee-item">Express</span>
+              <span class="marquee-item">FastAPI</span>
+              <span class="marquee-item">SQL</span>
+              <span class="marquee-item">MySQL</span>
+              <span class="marquee-item">MongoDB</span>
+              <span class="marquee-item"><img src="logos/git.png" alt="" />Git</span>
+              <span class="marquee-item"><img src="logos/github.png" alt="" />GitHub</span>
+              <span class="marquee-item">Docker</span>
+              <span class="marquee-item">Figma</span>
+            </div>
+            <div class="marquee-group">
+              <span class="marquee-item"><img src="logos/react.png" alt="" />React</span>
+              <span class="marquee-item"><img src="logos/javascript.png" alt="" />JavaScript</span>
+              <span class="marquee-item"><img src="logos/html.png" alt="" />HTML</span>
+              <span class="marquee-item"><img src="logos/css.png" alt="" />CSS</span>
+              <span class="marquee-item"><img src="logos/tailwindcss.png" alt="" />Tailwind</span>
+              <span class="marquee-item">TypeScript</span>
+              <span class="marquee-item">Python</span>
+              <span class="marquee-item">NextJS</span>
+              <span class="marquee-item">Node.js</span>
+              <span class="marquee-item">Express</span>
+              <span class="marquee-item">FastAPI</span>
+              <span class="marquee-item">SQL</span>
+              <span class="marquee-item">MySQL</span>
+              <span class="marquee-item">MongoDB</span>
+              <span class="marquee-item"><img src="logos/git.png" alt="" />Git</span>
+              <span class="marquee-item"><img src="logos/github.png" alt="" />GitHub</span>
+              <span class="marquee-item">Docker</span>
+              <span class="marquee-item">Figma</span>
+            </div>
           </div>
         </div>
 
-        <!-- INTRO CONTENT -->
-        <div class="intro-content">
-          <div class="eyebrow">FULL STACK DEVELOPER</div>
+        <!-- ===================== WORK ===================== -->
+        <section class="section" id="work">
+          <header class="section-head reveal">
+            <span class="section-kicker">// MY WORK</span>
+            <h2>Things I've <span class="mark mark-pink">contributed to</span></h2>
+            <p class="section-sub">Products I helped shape, improve, and bring to life.</p>
+          </header>
 
-          <h1>
-            Hi, I'm
-            <span class="accent"> Subhechhya. </span>
-          </h1>
+          <!-- INTERNSHIP PROJECTS -->
+          <h3 class="sub-head reveal">Internship projects <span class="pill pill-yellow">03</span></h3>
 
-          <h2 class="hero-title">
-            I turn ideas into useful products.<span class="cursor-blink"></span>
-          </h2>
+          <div class="project-grid project-grid-three internship-grid">
+            <article class="bento project-bento project-primegold internship-card card-pink tilt reveal" style="--i: 0">
+              <div
+                class="project-media"
+                role="button"
+                tabindex="0"
+                aria-label="View full screen: PrimeGold jewellery management dashboard">
+                <img
+                  src="images/primegold.png"
+                  alt="PrimeGold jewellery management dashboard with live gold and silver rates"
+                  width="1341"
+                  height="800"
+                  loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill pill-yellow">INTERNSHIP</span>
+                  <span class="pill">TEAM PRODUCT</span>
+                  <span class="pill pill-green">IN PRODUCTION</span>
+                  <span class="mono-num">01</span>
+                </div>
+                <h4>PrimeGold</h4>
+                <p class="project-company">
+                  TechNest Innovations · Frontend Developer Intern
+                </p>
+                <p class="project-tagline">
+                  Bringing the complexity of jewellery business operations into
+                  one workspace.
+                </p>
+                <p>
+                  A jewellery management platform covering inventory, sales,
+                  purchases, goldsmith workflows and day-to-day business
+                  admin.
+                </p>
 
-          <p>
-            BSc. CSIT student and full stack developer who enjoys turning ideas
-            into clean, responsive web applications. I focus on simple
-            solutions, thoughtful design, and code that works.
-          </p>
-        </div>
-      </section>
+                <div class="card-label">My contributions</div>
+                <ul class="contrib-list">
+                  <li>Set up frontend structure, shared layouts and reusable components.</li>
+                  <li>Built dashboards, inventory, sales, purchasing and order interfaces.</li>
+                  <li>Developed contacts, payments, invoices and stock alerts.</li>
+                  <li>Added English/Nepali Chalan printing and API integration.</li>
+                </ul>
+
+                <div class="tag-row">
+                  <span class="pill">Next.js</span>
+                  <span class="pill">React</span>
+                  <span class="pill">TypeScript</span>
+                  <span class="pill">Tailwind CSS</span>
+                  <span class="pill">Django</span>
+                  <span class="pill">REST APIs</span>
+                  <span class="pill">PostgreSQL</span>
+                  <span class="pill">Docker</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento project-bento internship-card card-yellow tilt reveal" style="--i: 1">
+              <div
+                class="project-media"
+                role="button"
+                tabindex="0"
+                aria-label="View full screen: RestaurantMS dashboard">
+                <img
+                  src="images/restaurantms.png"
+                  alt="RestaurantMS dashboard showing floor status, tables and orders"
+                  width="1407"
+                  height="768"
+                  loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill pill-yellow">INTERNSHIP</span>
+                  <span class="pill">TEAM PRODUCT</span>
+                  <span class="pill pill-green">IN PRODUCTION</span>
+                  <span class="mono-num">02</span>
+                </div>
+                <h4>RestaurantMS</h4>
+                <p class="project-company">
+                  TechNest Innovations · Frontend Developer Intern
+                </p>
+                <p class="project-tagline">
+                  From the first order to the final bill, one connected
+                  restaurant workflow.
+                </p>
+                <p>
+                  A multi-tenant restaurant and lodge system connecting orders,
+                  kitchen workflows, billing and reservations.
+                </p>
+
+                <div class="card-label">My contributions</div>
+                <ul class="contrib-list">
+                  <li>Developed order management and billing interfaces.</li>
+                  <li>Built receipt layouts and thermal printing flows.</li>
+                  <li>Improved navigation, settings and responsive UI.</li>
+                </ul>
+
+                <div class="tag-row">
+                  <span class="pill">Django</span>
+                  <span class="pill">DRF</span>
+                  <span class="pill">Channels</span>
+                  <span class="pill">PostgreSQL</span>
+                  <span class="pill">Redis</span>
+                  <span class="pill">Next.js</span>
+                  <span class="pill">Docker</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento project-bento internship-card card-green tilt reveal" style="--i: 2">
+              <div
+                class="project-media"
+                role="button"
+                tabindex="0"
+                aria-label="View full screen: Nepali Khata accounting dashboard">
+                <img
+                  src="images/nepali-khata.png"
+                  alt="Nepali Khata accounting dashboard with cash book and financial overview"
+                  width="1385"
+                  height="752"
+                  loading="lazy" />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill pill-yellow">INTERNSHIP</span>
+                  <span class="pill">TEAM PRODUCT</span>
+                  <span class="pill pill-green">IN PRODUCTION</span>
+                  <span class="mono-num">03</span>
+                </div>
+                <h4>Nepali Khata</h4>
+                <p class="project-company">
+                  TechNest Innovations · Frontend Developer Intern
+                </p>
+                <p class="project-tagline">
+                  Making everyday business transactions easier to understand and
+                  manage.
+                </p>
+                <p>
+                  A digital bookkeeping platform with cash books, ledgers, sales
+                  registers and transaction summaries.
+                </p>
+
+                <div class="card-label">My contributions</div>
+                <ul class="contrib-list">
+                  <li>Developed cash book, ledger and sales register interfaces.</li>
+                  <li>Built financial summary cards and transaction views.</li>
+                  <li>Added expandable rows, search and filters.</li>
+                  <li>Integrated REST APIs and fixed frontend issues.</li>
+                </ul>
+
+                <div class="tag-row">
+                  <span class="pill">React</span>
+                  <span class="pill">Next.js</span>
+                  <span class="pill">TypeScript</span>
+                  <span class="pill">Tailwind CSS</span>
+                  <span class="pill">REST APIs</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- SELECTED WORK -->
+          <h3 class="sub-head reveal">Selected work <span class="pill pill-pink">02</span></h3>
+
+          <div class="project-grid project-grid-two selected-work-grid">
+            <article class="bento project-bento card-white tilt reveal" style="--i: 0">
+              <div class="project-media">
+                <img
+                  src="images/movie.png"
+                  alt="Movie App screenshot"
+                  loading="lazy"
+                  width="2940"
+                  height="1756" />
+                <span class="sticker sticker-live">live ↗</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill pill-blue">PROJECT</span>
+                  <span class="mono-num">04</span>
+                </div>
+                <h4>Movie App</h4>
+                <div class="tag-row">
+                  <span class="pill">React</span>
+                  <span class="pill">Vite</span>
+                  <span class="pill">TMDB API</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://movies.subhechhyasigdel.com.np/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Live ↗</a
+                  >
+                  <a
+                    href="https://github.com/SubhechhyaSigdel/react-movie-app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="bento project-bento card-white tilt reveal" style="--i: 1">
+              <div class="project-media">
+                <img
+                  src="images/landing-page.png"
+                  alt="StudentHub screenshot"
+                  loading="lazy"
+                  width="2930"
+                  height="1746" />
+                <span class="sticker sticker-live">live ↗</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill pill-blue">PROJECT</span>
+                  <span class="mono-num">05</span>
+                </div>
+                <h4>StudentHub</h4>
+                <div class="tag-row">
+                  <span class="pill">React</span>
+                  <span class="pill">TypeScript</span>
+                  <span class="pill">Dashboard</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://studenthub.subhechhyasigdel.com.np/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Live ↗</a
+                  >
+                  <a
+                    href="https://github.com/SubhechhyaSigdel/student-dashboard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Code ↗</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== ABOUT ===================== -->
+        <section class="section" id="about">
+          <header class="section-head reveal">
+            <span class="section-kicker">// ABOUT ME</span>
+            <h2>The human behind <span class="mark mark-yellow">the code</span></h2>
+          </header>
+
+          <div class="about-grid">
+            <div class="bento card-white about-main reveal">
+              <p class="lead">
+                BSc. CSIT student with experience in full-stack web development,
+                building responsive frontends and scalable backend systems,
+                collaborating with team codebases, and understanding business
+                needs to develop software solutions.
+              </p>
+              <p>
+                I enjoy turning ideas into clean, responsive web applications —
+                focusing on simple solutions, thoughtful design, and code that
+                works.
+              </p>
+              <span class="sticker sticker-signed">— Subhechhya ✎</span>
+            </div>
+
+            <div class="bento card-pink about-side reveal" style="--i: 1">
+              <div class="card-label">Outside the code</div>
+              <ul class="interest-list">
+                <li><span aria-hidden="true">🏔️</span> Hiking &amp; cycling</li>
+                <li><span aria-hidden="true">🎮</span> Playing games</li>
+                <li><span aria-hidden="true">🧭</span> Discovering new places</li>
+                <li><span aria-hidden="true">🌱</span> Always learning something new</li>
+              </ul>
+            </div>
+
+            <div class="bento card-green about-side reveal" style="--i: 2">
+              <div class="card-label">Education</div>
+              <h3>BSc. CSIT</h3>
+              <p class="muted">Tribhuvan University, Nepal</p>
+              <div class="tag-row">
+                <span class="pill">CGPA 3.50 / 4.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SKILLS ===================== -->
+        <section class="section" id="skills">
+          <header class="section-head reveal">
+            <span class="section-kicker">// MY TOOLKIT</span>
+            <h2>Tools I <span class="mark mark-blue">build with</span></h2>
+          </header>
+
+          <div class="skills-grid">
+            <div class="bento card-pink skill-card reveal" style="--i: 0">
+              <div class="skill-head">
+                <span class="skill-emoji" aria-hidden="true">🧠</span>
+                <h3>Languages</h3>
+              </div>
+              <div class="tag-row">
+                <span class="pill">JavaScript</span>
+                <span class="pill">TypeScript</span>
+                <span class="pill">Python</span>
+                <span class="pill">SQL</span>
+                <span class="pill">C</span>
+                <span class="pill">C++</span>
+              </div>
+            </div>
+
+            <div class="bento card-yellow skill-card reveal" style="--i: 1">
+              <div class="skill-head">
+                <span class="skill-emoji" aria-hidden="true">🎨</span>
+                <h3>Frontend</h3>
+              </div>
+              <div class="tag-row">
+                <span class="pill">React</span>
+                <span class="pill">NextJS</span>
+                <span class="pill">Tailwind</span>
+                <span class="pill">ShadCN</span>
+                <span class="pill">HTML/CSS</span>
+              </div>
+            </div>
+
+            <div class="bento card-blue skill-card reveal" style="--i: 2">
+              <div class="skill-head">
+                <span class="skill-emoji" aria-hidden="true">⚙️</span>
+                <h3>Backend</h3>
+              </div>
+              <div class="tag-row">
+                <span class="pill">Node.js</span>
+                <span class="pill">Express.js</span>
+                <span class="pill">FastAPI</span>
+                <span class="pill">RESTful APIs</span>
+              </div>
+            </div>
+
+            <div class="bento card-green skill-card reveal" style="--i: 3">
+              <div class="skill-head">
+                <span class="skill-emoji" aria-hidden="true">🗄️</span>
+                <h3>Database</h3>
+              </div>
+              <div class="tag-row">
+                <span class="pill">MySQL</span>
+                <span class="pill">MongoDB</span>
+              </div>
+            </div>
+
+            <div class="bento card-purple skill-card reveal" style="--i: 4">
+              <div class="skill-head">
+                <span class="skill-emoji" aria-hidden="true">🧰</span>
+                <h3>Tools</h3>
+              </div>
+              <div class="tag-row">
+                <span class="pill">Git/GitHub</span>
+                <span class="pill">Postman</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Figma</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== EXPERIENCE ===================== -->
+        <section class="section" id="experience">
+          <header class="section-head reveal">
+            <span class="section-kicker">// MY JOURNEY</span>
+            <h2>Experience &amp; <span class="mark mark-green">learning</span></h2>
+          </header>
+
+          <div class="timeline">
+            <!--
+              INTERNSHIP — add your company name & dates here when ready,
+              e.g. <span class="pill">2025</span> · Company Name
+            -->
+            <article class="bento card-yellow timeline-card reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <span class="pill pill-yellow">INTERNSHIP</span>
+                <span class="pill">3 PROJECTS</span>
+              </div>
+              <h3>Frontend Developer Intern</h3>
+              <p class="muted">
+                TechNest Innovations Pvt. Ltd. · Built three real-world
+                products as a frontend developer: PrimeGold, RestaurantMS, and
+                Nepali Khata.
+              </p>
+              <a class="text-link" href="#work">View projects ↓</a>
+            </article>
+
+            <article class="bento card-blue timeline-card reveal" style="--i: 1">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <span class="pill pill-blue">FINAL YEAR</span>
+              </div>
+              <h3>WebGuard — Website Vulnerability Scanner</h3>
+              <p class="muted">
+                Automates security testing for common web vulnerabilities and
+                provides detailed reports for easier analysis. Python, FastAPI,
+                SQLModel, PostgreSQL, React.
+              </p>
+            </article>
+
+            <article class="bento card-green timeline-card reveal" style="--i: 2">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <span class="pill pill-green">EDUCATION</span>
+              </div>
+              <h3>BSc. CSIT — Tribhuvan University</h3>
+              <p class="muted">Nepal · CGPA 3.50 / 4.00</p>
+            </article>
+
+            <article class="bento card-purple timeline-card reveal" style="--i: 3">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <span class="pill pill-purple">CERTIFICATIONS</span>
+              </div>
+              <h3>Always leveling up</h3>
+              <ul class="cert-list">
+                <li>CS50x — Harvard University</li>
+                <li>The Complete Web Development Bootcamp — Dr. Angela Yu (Udemy)</li>
+                <li>Responsive Web Design — freeCodeCamp</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== CONTACT ===================== -->
+        <section class="section" id="contact">
+          <div class="bento card-yellow contact-card reveal">
+            <svg class="doodle doodle-star contact-star-a" viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                d="M24 4c1.5 10.5 8.5 17.5 19 19-10.5 1.5-17.5 8.5-19 19-1.5-10.5-8.5-17.5-19-19C15.5 21.5 22.5 14.5 24 4Z"
+                fill="currentColor" />
+            </svg>
+            <svg class="doodle doodle-star contact-star-b" viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                d="M24 4c1.5 10.5 8.5 17.5 19 19-10.5 1.5-17.5 8.5-19 19-1.5-10.5-8.5-17.5-19-19C15.5 21.5 22.5 14.5 24 4Z"
+                fill="currentColor" />
+            </svg>
+
+            <span class="section-kicker">// SAY HELLO</span>
+            <h2>Let's build something <span class="mark mark-pink">great</span> together 👋</h2>
+            <p class="section-sub">
+              Have an idea, a project, or just want to say hi? My inbox is open.
+            </p>
+
+            <a class="btn btn-email magnetic" href="mailto:subhechhyasigdel6@gmail.com">
+              subhechhyasigdel6@gmail.com
+            </a>
+
+            <div class="contact-links">
+              <a
+                class="btn btn-ghost magnetic"
+                href="https://github.com/SubhechhyaSigdel"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+              <a
+                class="btn btn-ghost magnetic"
+                href="https://www.linkedin.com/in/subhechhya-sigdel-4281b0314/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn ↗</a
+              >
+              <a
+                class="btn btn-ghost magnetic"
+                href="Subhechhya_Resume_Main.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Resume ↗</a
+              >
+            </div>
+
+            <p class="contact-location muted">📍 Nawalpur, Nepal</p>
+          </div>
+        </section>
     </main>
 
     <!-- FOOTER -->
     <footer>
-      <span>© <span id="year"></span> Subhechhya Sigdel</span>
+      <div class="footer-inner">
+        <div class="logo footer-logo"><span>&lt;</span> S <span>&gt;</span></div>
+        <span>© <span id="year"></span> Subhechhya Sigdel</span>
+        <div class="footer-links">
+          <a href="https://github.com/SubhechhyaSigdel" target="_blank" rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/subhechhya-sigdel-4281b0314/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a href="mailto:subhechhyasigdel6@gmail.com">Email</a>
+        </div>
+      </div>
     </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <figure class="lightbox-figure" role="dialog" aria-modal="true" aria-label="Image preview">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="Close image preview"
+          data-lightbox-close>
+          ✕
+        </button>
+      </figure>
+    </div>
 
     <script src="scripts.js"></script>
   </body>
