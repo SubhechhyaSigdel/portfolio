@@ -1255,6 +1255,66 @@ body[data-theme="dark"] .profile-image {
   font-size: 22px;
 }
 
+.webguard-media {
+  min-height: 220px;
+  padding: 24px;
+  background: var(--blue);
+}
+
+.webguard-screen {
+  width: min(100%, 330px);
+  min-height: 150px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #141414;
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.webguard-window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.webguard-window-dots i {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.webguard-window-dots i:nth-child(2) { background: var(--yellow); }
+.webguard-window-dots i:nth-child(3) { background: var(--green); }
+
+.webguard-terminal {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c9f7d1;
+}
+
+.webguard-terminal b {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.webguard-badge {
+  align-self: flex-start;
+  padding: 4px 8px;
+  background: var(--pink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .selected-work-grid .tag-row {
   margin-top: 10px;
 }
