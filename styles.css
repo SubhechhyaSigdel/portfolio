@@ -506,6 +506,7 @@ body[data-theme="dark"] .mark {
 /* ---------- BENTO CARD BASE ---------- */
 .bento {
   position: relative;
+  isolation: isolate;
   background: var(--paper);
   border: var(--border-w) solid var(--ink);
   border-radius: var(--radius);
@@ -515,9 +516,44 @@ body[data-theme="dark"] .mark {
     background-color 0.35s ease;
 }
 
+/* A quiet highlight gives the cards a premium, tactile finish without
+   competing with the bold neobrutalist borders. */
+.bento::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 42%,
+    transparent 62%
+  );
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.bento > * {
+  position: relative;
+  z-index: 1;
+}
+
 .bento:hover {
   transform: translateY(-6px) rotate(-0.35deg);
   box-shadow: none;
+}
+
+.bento:hover::after {
+  opacity: 1;
+  animation: card-sheen 0.8s var(--ease-out) both;
+}
+
+@keyframes card-sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
 }
 
 /* pastel variants */
@@ -872,6 +908,19 @@ body[data-theme="dark"] .mark {
   border-radius: 12px;
   transform: rotate(-2deg);
   z-index: -1;
+  transform-origin: left center;
+  animation: accent-settle 0.8s 0.45s var(--ease-out) both;
+}
+
+@keyframes accent-settle {
+  from {
+    transform: rotate(-2deg) scaleX(0.25);
+    opacity: 0.35;
+  }
+  to {
+    transform: rotate(-2deg) scaleX(1);
+    opacity: 1;
+  }
 }
 
 body[data-theme="dark"] .card-intro .accent::before {
@@ -1206,6 +1255,26 @@ body[data-theme="dark"] .profile-image {
   width: 100%;
   height: auto;
   display: block;
+  transition: transform 0.7s var(--ease-out), filter 0.7s ease;
+}
+
+.project-bento:hover .project-media img {
+  transform: scale(1.035);
+  filter: saturate(1.04) contrast(1.01);
+}
+
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.18), transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.project-bento:hover .project-media::after {
+  transform: translateX(120%);
 }
 
 /* internship row: identical media frames — images fully visible via contain.
@@ -1789,14 +1858,14 @@ footer {
 /* ---------- SCROLL REVEALS ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(34px);
-  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  transform: translateY(34px) scale(0.985);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -2109,6 +2178,11 @@ body.lightbox-open {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .bento::after,
+  .project-media::after {
+    display: none;
   }
 
   .marquee-track {
