@@ -1234,8 +1234,30 @@ body[data-theme="dark"] .profile-image {
   object-position: center bottom;
 }
 
+/* ---- SELECTED WORK ----
+   Compact 3-up grid that matches the internship row's card width. Six
+   tracks let the shorter second row centre itself: each card spans two,
+   so cards 4–5 sit in tracks 2–3 and 4–5 instead of leaving a hole. */
+.selected-work-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.selected-work-grid > * {
+  grid-column: span 2;
+}
+
+.selected-work-grid > :nth-child(4) {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+}
+
+.selected-work-grid > :nth-child(5) {
+  grid-column: 4 / span 2;
+  grid-row: 2;
+}
+
 .selected-work-grid .project-body {
-  padding: 18px 20px 20px;
+  padding: 16px 18px 18px;
 }
 
 .selected-work-grid .project-media {
@@ -1243,6 +1265,7 @@ body[data-theme="dark"] .profile-image {
   min-height: 0;
 }
 
+/* screenshots are captured at exactly 16:9, so they meet the frame edge to edge */
 .selected-work-grid .project-media img {
   position: absolute;
   inset: 0;
@@ -1252,160 +1275,54 @@ body[data-theme="dark"] .profile-image {
 }
 
 .selected-work-grid .project-body h4 {
-  font-size: 22px;
+  font-size: 20px;
 }
 
-.webguard-media {
-  min-height: 220px;
-  padding: 24px;
-  background: var(--blue);
+/* tighter type so five cards stay even and easy to scan */
+.selected-work-grid .pill {
+  font-size: 11.5px;
+  padding: 4px 10px;
 }
 
-.webguard-screen {
-  width: min(100%, 330px);
-  min-height: 150px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #141414;
-  color: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 6px 6px 0 var(--ink);
-  transform: rotate(-2deg);
-}
-
-.webguard-window-dots {
-  display: flex;
+.selected-work-grid .project-meta {
   gap: 6px;
+  margin-bottom: 10px;
 }
 
-.webguard-window-dots i {
-  width: 8px;
-  height: 8px;
-  display: block;
-  border-radius: 50%;
-  background: var(--pink);
+.selected-work-grid .project-body > p {
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
-.webguard-window-dots i:nth-child(2) { background: var(--yellow); }
-.webguard-window-dots i:nth-child(3) { background: var(--green); }
-
-.webguard-terminal {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.7;
-  color: #c9f7d1;
+.selected-work-grid .project-body > p.project-tagline {
+  margin-top: 10px;
+  font-size: 15px;
 }
 
-.webguard-terminal b {
-  color: var(--yellow);
-  font-weight: 600;
-}
-
-.webguard-badge {
-  align-self: flex-start;
-  padding: 4px 8px;
-  background: var(--pink);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-/* placeholder art for projects without a screenshot yet */
-.mock-media {
-  min-height: 220px;
-  padding: 24px;
-}
-
-.mock-chat { background: var(--pink); }
-.mock-api { background: var(--green); }
-
-.mock-screen {
-  width: min(100%, 330px);
-  min-height: 150px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  background: #141414;
-  color: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 6px 6px 0 var(--ink);
-  transform: rotate(-1.5deg);
-}
-
-.mock-window-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.mock-window-dots i {
-  width: 8px;
-  height: 8px;
-  display: block;
-  border-radius: 50%;
-  background: var(--pink);
-}
-
-.mock-window-dots i:nth-child(2) { background: var(--yellow); }
-.mock-window-dots i:nth-child(3) { background: var(--green); }
-
-.chat-bubbles {
-  display: flex;
-  flex-direction: column;
+.selected-work-grid .project-links {
   gap: 8px;
+  padding-top: 14px;
 }
 
-.chat-bubble {
-  max-width: 82%;
-  padding: 7px 10px;
-  border-radius: 12px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.45;
+.selected-work-grid .project-links a {
+  font-size: 12.5px;
+  padding: 6px 12px;
 }
 
-.chat-in {
-  align-self: flex-start;
-  background: #2b2b2b;
-  color: #e9e9e9;
-  border-bottom-left-radius: 3px;
-}
+/* 3-up needs ~340px per card before the meta pills stop wrapping */
+@media (max-width: 1150px) {
+  /* two-up once the cards would get too narrow, and let the last row
+     fall back to a plain left-aligned column */
+  .selected-work-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-.chat-out {
-  align-self: flex-end;
-  background: var(--pink);
-  color: var(--ink);
-  border-bottom-right-radius: 3px;
-}
-
-.mock-terminal {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.8;
-  color: #c9f7d1;
-}
-
-.mock-terminal b {
-  color: var(--yellow);
-  font-weight: 600;
-}
-
-.mock-badge {
-  align-self: flex-start;
-  padding: 4px 8px;
-  background: var(--yellow);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  .selected-work-grid > *,
+  .selected-work-grid > :nth-child(4),
+  .selected-work-grid > :nth-child(5) {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
 
 .selected-work-grid .tag-row {
